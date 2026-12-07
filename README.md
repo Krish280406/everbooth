@@ -1,44 +1,65 @@
 # EverBooth
 
 A tiny photo booth that lives in the browser and dresses up for every season.
-v1 ships the **Christmas** theme: a lit-up vintage booth lobby, a four-shot camera session, and a keepsake photo strip with garland, snow caps and film grain.
+Step inside, strike four poses, and get a keepsake photo strip. **Current theme: Christmas.**
 
-## Run it
+**Live:** https://everbooth.vercel.app
+
+## Features
+
+- **Lobby intro:** a Christmas-lit vintage booth. Scroll, swipe or click to pull the curtain and zoom inside.
+- **Photo session:** 3-2-1 countdown, 4 shots, flash. You can use 4 photos from your camera roll instead.
+- **Film look:** cozy, sepia, b&w and color presets, plus warmth, color, brightness, contrast, fade, grain and snow sliders.
+- **Photo strip:** snow-capped frames, garland, holly, tape, light leaks and film grain. Different every time.
+- **Save or share:** download the strip, or make a 9:16 story image and share it from your phone.
+- **Private by design:** photos are processed in your browser and never uploaded.
+
+## Tech
+
+TypeScript, Vite and plain CSS, with no framework. The strip is drawn on canvas. The pixel-heavy film processing runs in a Web Worker. Hosted on Vercel.
+
+## Run locally
+
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # typecheck + production build into dist/
-npm run preview
+npm run dev      # http://localhost:5173
+npm run build    # typecheck + production build into dist/
 ```
 
-Camera access needs HTTPS or `localhost`. Deep link straight to the camera with `/#take`; force a theme with `?theme=christmas`.
+The camera needs `localhost` or HTTPS. Add `/#take` to the URL to skip the lobby, or `?theme=christmas` to force a theme.
 
-## How it works
+## Project structure
 
-| Piece | Where |
-|---|---|
-| Lobby journey (parallax, curtain, scroll/swipe zoom into the doorway) | `src/ui/lobby.ts`, `src/styles/lobby.css` |
-| Booth session (camera, countdown, 4 shots, upload fallback, result) | `src/ui/booth.ts` |
-| Look engine: one set of numbers drives the live CSS preview **and** the saved pixels | `src/core/look.ts`, `src/core/pixels.ts` |
-| Heavy pixel work off the main thread, with inline fallback | `src/core/compute.ts`, `src/workers/pixels.worker.ts` |
-| Strip + story renderer (1000x4000 and 1080x1920 canvases) | `src/core/strip.ts` |
-| Snowfall: animated on the viewfinder, frozen into saved photos | `src/core/snow.ts` |
-| Themes | `src/themes/` |
+```
+src/
+  core/      camera, film look, strip + story renderer, snow, share
+  themes/    one file per season: palette, copy, lobby art, strip art
+  ui/        lobby and booth screens
+  styles/    base, lobby, booth, per-theme CSS
+  workers/   pixel processing off the main thread
+scripts/     generates the social image and app icon at build time
+```
 
-## Adding a season (Diwali, Holi, New Year...)
+## Adding a season
 
-1. Copy `src/themes/christmas.ts` to `src/themes/diwali.ts` and change the palette, copy, presets and date `window`.
-2. Write its art in a `diwali.art.ts`: lobby scene SVG, booth dressing SVG, and the strip painters (`paintBack`, `paintFront`).
-3. Register it in `src/themes/index.ts`. The page picks a theme by date window, or `?theme=<id>`.
+1. Copy `src/themes/christmas.ts` and `christmas.art.ts`, then change the palette, copy, date window and art.
+2. Register the new theme in `src/themes/index.ts`.
 
-Nothing else in the app knows which season it is.
+The app picks a theme by date window, or by `?theme=<id>`.
 
 ## Deploy
 
-Static site, no environment variables needed. `vercel.json` sets the camera Permissions-Policy and long-lived asset caching. On Vercel the social-preview URLs are filled in from `VERCEL_PROJECT_PRODUCTION_URL` at build time (override with `SITE_URL`).
+Push to GitHub and import the repo in Vercel. It detects Vite, so no settings or environment variables are needed, and every push to `main` redeploys.
 
 ## Roadmap
 
-- v2: public wall (Supabase Storage + Postgres + edge functions), hearts, report button, admin takedown
-- Auto-switching themes through the year
+- [x] v1: Christmas booth, strip, save and share
+- [ ] v2: public wall (Supabase), hearts and report button
+- [ ] More seasons: New Year, Holi, Diwali, and more
+- [ ] Auto-switch themes through the year
+
+## Credits
+
+Fonts: [Oswald](https://fonts.google.com/specimen/Oswald) and [Mountains of Christmas](https://fonts.google.com/specimen/Mountains+of+Christmas), via Fontsource.
