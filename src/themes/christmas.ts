@@ -1,0 +1,92 @@
+import type { Theme } from './types';
+import { giftsSVG, lobbyScene, paintStripBack, paintStripFront, swagSVG, topperSVG } from './christmas.art';
+
+export const christmas: Theme = {
+  id: 'christmas',
+  name: 'Christmas',
+  window: { from: [12, 1], to: [12, 31] },
+  themeColor: '#f3ead8',
+
+  palette: {
+    bg: '#f3ead8',
+    paper: '#fbf5e6',
+    ink: '#2a1712',
+    soft: '#8a7358',
+    line: '#dccfb5',
+    accent: '#a3211f',
+    accent2: '#1f5a3f',
+    gold: '#c9a24f',
+    marquee: 'linear-gradient(180deg, #b3262a, #7d1519 72%, #5b0f13)',
+    brass: 'linear-gradient(180deg, #e6d29f, #b3965a)',
+    cabinet: 'linear-gradient(90deg, #cdbf9f 0%, #efe5cf 12%, #f6eedb 45%, #e9dcc0 82%, #c7b795 100%)',
+    'curtain-a': '#6d1218',
+    'curtain-b': '#a8262d',
+    'curtain-c': '#c23a40',
+    'curtain-d': '#8e1b22',
+    'curtain-e': '#5e0f14',
+    veil: '#f3ead8',
+    'lobby-base': '#1d1410',
+  },
+
+  copy: {
+    title: 'EverBooth · Christmas',
+    description: 'EverBooth is a little photo booth that dresses up for every season. Right now it is Christmas: 4 frames, 1 strip, ho ho ho.',
+    brand: 'EverBooth',
+    label: 'EverBooth · Christmas',
+    headline: ['4 frames', '1 strip', 'ho ho ho'],
+    seg: ['4 frames', '1 strip', 'ho ho ho'],
+    blurb: 'A tiny holiday photo booth that lives in your browser. Pull the curtain, fluff your scarf, and let the flash do the rest.',
+    howtoHead: 'how it works',
+    howto: ['step inside', '4 flashes, 4 poses', 'no retakes, only cheer', 'save it, send it, hang it up'],
+    start: 'start ✰',
+    upload: 'or use 4 photos from your camera roll',
+    idle: 'tap to turn on the camera',
+    enter: 'step inside →',
+    hint: 'scroll or click the booth to step inside',
+    hintTouch: 'swipe up or tap the booth',
+    marquee: 'PHOTOS',
+    plate: 'EVERBOOTH',
+    coin: '4 FRAMES',
+    adjust: 'adjust your look',
+    fxLabel: 'snow',
+    shareName: 'everbooth',
+  },
+
+  look: {
+    presets: {
+      cozy: { label: 'cozy', values: { warmth: 28, color: 92, bright: 106, contrast: 100, fade: 8, grain: 42 } },
+      sepia: { label: 'sepia', values: { warmth: 55, color: 70, bright: 106, contrast: 98, fade: 10, grain: 55 } },
+      bw: { label: 'b&w', values: { warmth: 0, color: 0, bright: 105, contrast: 108, fade: 8, grain: 60 } },
+      color: { label: 'color', values: { warmth: 8, color: 105, bright: 103, contrast: 102, fade: 6, grain: 35 } },
+    },
+    default: 'cozy',
+    fxDefault: 55,
+    fadeTo: [243, 236, 224],
+  },
+
+  lobby: {
+    bulbColors: ['#ff5a4a', '#ffd27a', '#6ee0a0', '#fff1d0', '#7fb2ff'],
+    scene: lobbyScene(),
+    art: { topper: topperSVG, swag: swagSVG, gifts: giftsSVG },
+    bokeh: ['255,120,90', '255,210,130', '120,225,160', '255,240,210', '130,180,255'],
+    snow: true,
+  },
+
+  strip: {
+    stock: '#0e1a14',
+    glow: 'rgba(214,176,98,.13)',
+    hairline: 'rgba(214,176,98,.62)',
+    creditColor: '#8f8566',
+    captionColor: '#f1e7cf',
+    metaColor: '#a89d82',
+    caption: 'Merry & Bright',
+    captionFont: '700 76px "Mountains of Christmas"',
+    metaFont: '500 22px "Oswald"',
+    fonts: ['700 76px "Mountains of Christmas"', '500 22px "Oswald"', '500 19px "Oswald"'],
+    leak: { edge: '255,150,70', soft: '255,200,120', hot: '255,244,214', ghosts: ['255,190,110', '255,120,110', '255,170,90', '255,236,170'] },
+    paintBack: paintStripBack,
+    paintFront: paintStripFront,
+  },
+
+  story: { bg: '#0e1a14', ink: '#f1e7cf', soft: '#a89d82', dots: 'rgba(255,255,255,.16)' },
+};

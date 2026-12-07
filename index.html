@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EverBooth</title>
+  <meta name="description" content="EverBooth is a little photo booth that dresses up for every season. Right now it is Christmas: 4 frames, 1 strip, ho ho ho.">
+  <meta name="theme-color" content="#f3ead8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EverBooth">
+  <meta property="og:title" content="EverBooth · Christmas">
+  <meta property="og:description" content="A little photo booth that dresses up for every season. Step inside for 4 flashes and 1 keepsake strip.">
+  <meta property="og:image" content="%SITE_URL%/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A vintage photo booth dressed for Christmas, with a garland, snow and a red curtain">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body class="in-lobby">
+  <!-- ============ lobby: the booth, standing in a cosy room ============ -->
+  <section class="lobby" id="lobby" aria-label="EverBooth lobby">
+    <div class="lobby-bg" id="lobbyBg"></div>
+    <div class="lobby-bg deep" id="lobbyDeep"></div>
+    <div class="lobby-bokeh" id="bokeh"></div>
+    <canvas class="lobby-snow" id="lobbySnow"></canvas>
+    <div class="lobby-tint"></div>
+    <div class="lobby-grain"></div>
+
+    <header class="glassbar" id="glassbar">
+      <span class="glass" data-copy="brand">EverBooth</span>
+      <span class="glass seg" id="seg"></span>
+      <span class="glassright"><button type="button" class="glass" id="enterBtn" data-copy="enter">step inside →</button></span>
+    </header>
+
+    <div class="scene" id="scene">
+      <div class="stand">
+        <div class="machine" id="machine" role="button" tabindex="0" aria-label="Step inside the photo booth"></div>
+        <p class="hint" id="hint" data-copy="hint">scroll or click the booth to step inside</p>
+      </div>
+    </div>
+    <div class="veil" id="veil"></div>
+  </section>
+
+  <!-- ============ the booth ============ -->
+  <main class="booth" id="app">
+    <section class="intro">
+      <p class="label" data-copy="label">EverBooth · Christmas</p>
+      <p class="stars" aria-hidden="true">✰ ✰ ✰</p>
+      <h1 class="headline" id="headline"></h1>
+      <p class="blurb" data-copy="blurb"></p>
+
+      <div class="howto">
+        <p class="howto-head" data-copy="howtoHead">how it works</p>
+        <ol id="howto"></ol>
+      </div>
+
+      <button type="button" class="start" id="start" data-copy="start">start ✰</button>
+      <label class="upload"><span data-copy="upload">or use 4 photos from your camera roll</span><input id="files" type="file" accept="image/*" multiple></label>
+      <p class="camerr" id="camErr" role="alert" hidden></p>
+    </section>
+
+    <section class="stage" aria-label="Camera">
+      <div class="frame">
+        <span class="tape top" aria-hidden="true"></span>
+        <span class="tape bottom" aria-hidden="true"></span>
+        <div class="viewfinder">
+          <div class="look" id="look">
+            <video id="video" playsinline muted autoplay></video>
+            <div class="fade" id="fadeLayer"></div>
+          </div>
+          <div class="vignette" aria-hidden="true"></div>
+          <div class="grain" id="grain" aria-hidden="true"></div>
+          <canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
+          <button type="button" class="idle" id="idle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.6z"/></svg>
+            <span data-copy="idle">tap to turn on the camera</span>
+          </button>
+          <span class="tally" id="tally">1/4</span>
+          <div class="count" id="count" aria-live="assertive"></div>
+          <div class="flash" id="flash"></div>
+        </div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <div class="adjust" id="adjust">
+        <div class="adj-head">
+          <span data-copy="adjust">adjust your look</span>
+          <button type="button" class="link" id="resetLook">reset</button>
+        </div>
+        <div class="pills" id="presets" role="group" aria-label="Filter"></div>
+        <div class="sliders">
+          <label><span>warmth</span><input type="range" data-k="warmth" min="0" max="100"></label>
+          <label><span>color</span><input type="range" data-k="color" min="0" max="150"></label>
+          <label><span>brightness</span><input type="range" data-k="bright" min="80" max="135"></label>
+          <label><span>contrast</span><input type="range" data-k="contrast" min="75" max="135"></label>
+          <label><span>fade</span><input type="range" data-k="fade" min="0" max="40"></label>
+          <label><span>grain</span><input type="range" data-k="grain" min="0" max="100"></label>
+          <label><span data-copy="fxLabel">snow</span><input type="range" data-k="fx" min="0" max="100"></label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ result ============ -->
+  <div class="result" id="result" role="dialog" aria-modal="true" aria-label="Your photo strip" hidden>
+    <div class="slot"></div>
+    <img id="strip" alt="Your photo strip">
+    <div class="actions">
+      <button type="button" id="save" class="start">save strip</button>
+      <button type="button" id="story" class="start">share to story</button>
+      <button type="button" id="again" class="ghost">again</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

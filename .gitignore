@@ -1,0 +1,8 @@
+node_modules
+dist
+.vercel
+.env*
+*.log
+.DS_Store
+public/og.png
+public/apple-touch-icon.png
