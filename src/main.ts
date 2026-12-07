@@ -5,6 +5,7 @@ import '@fontsource/mountains-of-christmas/700.css';
 import './styles/base.css';
 import './styles/lobby.css';
 import './styles/booth.css';
+import './styles/theme-christmas.css';
 
 import { applyTheme, resolveTheme } from './themes';
 import { createBooth } from './ui/booth';

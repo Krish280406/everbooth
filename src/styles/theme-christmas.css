@@ -1,0 +1,16 @@
+/* Christmas page background: pale pine mist fading to paper, sparse snow dots, a thin candy ribbon on top.
+   Delete the ::before block to remove the ribbon. */
+html[data-theme="christmas"] body {
+  background-color: #eef0e4;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .95) 0 2px, transparent 2.6px),
+    radial-gradient(circle, rgba(255, 255, 255, .8) 0 1.4px, transparent 2px),
+    linear-gradient(180deg, #dce8de 0%, #e9efe3 42%, #f3ead8 100%);
+  background-size: 170px 170px, 110px 110px, 100% 100%;
+  background-position: 0 0, 55px 70px, 0 0;
+  background-repeat: repeat, repeat, no-repeat;
+}
+html[data-theme="christmas"] body::before {
+  content: ""; position: fixed; inset: 0 0 auto 0; height: 6px; z-index: 5; pointer-events: none;
+  background: repeating-linear-gradient(135deg, #a3211f 0 10px, #fbf5e6 10px 20px);
+}

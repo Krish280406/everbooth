@@ -252,10 +252,7 @@ export function createBooth(theme: Theme) {
       btn.textContent = label;
     }
   });
-  el('again').addEventListener('click', () => {
-    closeResult();
-    if (state.stream) void run();
-  });
+  el('again').addEventListener('click', closeResult);
   result.addEventListener('click', (e) => e.target === result && closeResult());
   document.addEventListener('keydown', (e) => e.key === 'Escape' && !result.hidden && closeResult());
 
